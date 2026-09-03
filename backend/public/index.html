@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrewTrack</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container py-5">
+    <div class="text-center mb-4">
+      <h1>☕ BrewTrack</h1>
+      <p class="text-muted">Cafe Sales & Recipe Manager</p>
+    </div>
+
+    <section id="authSection" class="card shadow-sm mx-auto p-4" style="max-width: 480px;">
+      <div class="d-flex gap-2 mb-4">
+        <button id="showLoginButton" class="btn btn-dark w-50">
+          Login
+        </button>
+
+        <button id="showRegisterButton" class="btn btn-outline-dark w-50">
+          Register
+        </button>
+      </div>
+
+      <div id="messageBox"></div>
+
+      <form id="loginForm">
+        <h2 class="h4 mb-3">Login</h2>
+
+        <div class="mb-3">
+          <label for="loginEmail" class="form-label">Email</label>
+          <input id="loginEmail" type="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="loginPassword" class="form-label">Password</label>
+          <input id="loginPassword" type="password" class="form-control" required>
+        </div>
+
+        <button class="btn btn-dark w-100" type="submit">
+          Login
+        </button>
+      </form>
+
+      <form id="registerForm" class="d-none">
+        <h2 class="h4 mb-3">Create an account</h2>
+
+        <div class="mb-3">
+          <label for="registerName" class="form-label">Name</label>
+          <input id="registerName" type="text" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="registerEmail" class="form-label">Email</label>
+          <input id="registerEmail" type="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="registerPassword" class="form-label">Password</label>
+          <input id="registerPassword" type="password" class="form-control" minlength="6" required>
+        </div>
+
+        <button class="btn btn-dark w-100" type="submit">
+          Create account
+        </button>
+      </form>
+    </section>
+
+    <section id="dashboardSection" class="d-none">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 id="welcomeText" class="mb-1"></h2>
+          <p class="text-muted mb-0">
+            Manage recipes and daily sales from one place.
+          </p>
+        </div>
+
+        <button id="logoutButton" class="btn btn-outline-danger">
+          Logout
+        </button>
+      </div>
+
+      <section id="dashboardChoice">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <button id="openMenuButton" class="card shadow-sm p-4 w-100 text-start border-0">
+              <h3 class="h4">☕ Manage menu</h3>
+              <p class="mb-0 text-muted">
+                Add, edit or remove drinks and recipes.
+              </p>
+            </button>
+          </div>
+
+          <div class="col-md-6">
+            <button id="openSalesButton" class="card shadow-sm p-4 w-100 text-start border-0">
+              <h3 class="h4">📊 Daily sales</h3>
+              <p class="mb-0 text-muted">
+                Record sales and view historical analytics.
+              </p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="menuWorkspace" class="d-none">
+        <button id="backFromMenuButton" class="btn btn-outline-secondary btn-sm mb-3">
+          ← Back to options
+        </button>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="card shadow-sm p-4">
+              <h3 id="drinkFormTitle" class="h4 mb-3">Add a drink</h3>
+
+              <div id="drinkMessageBox"></div>
+
+              <form id="drinkForm">
+                <div class="mb-3">
+                  <label for="drinkName" class="form-label">Drink name</label>
+                  <input id="drinkName" type="text" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="drinkCategory" class="form-label">Category</label>
+                  <select id="drinkCategory" class="form-select" required>
+                    <option value="Hot">Hot</option>
+                    <option value="Cold">Cold</option>
+                  </select>
+                </div>
+
+                <label class="form-label">Ingredients</label>
+
+                <div id="ingredientFields">
+                  <div class="row g-2 ingredient-row mb-2">
+                    <div class="col-6">
+                      <input class="form-control ingredient-name" placeholder="Ingredient" required>
+                    </div>
+
+                    <div class="col-4">
+                      <input class="form-control ingredient-amount" placeholder="Amount" required>
+                    </div>
+
+                    <div class="col-2">
+                      <button type="button" class="btn btn-outline-danger w-100 remove-ingredient-button">
+                        ×
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <button id="addIngredientButton" type="button" class="btn btn-outline-secondary btn-sm mb-3">
+                  + Add ingredient
+                </button>
+
+                <div class="d-flex gap-2">
+                  <button id="saveDrinkButton" class="btn btn-dark flex-grow-1" type="submit">
+                    Add drink
+                  </button>
+
+                  <button id="cancelEditButton" class="btn btn-outline-secondary d-none" type="button">
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card shadow-sm p-4">
+              <h3 class="h4 mb-3">Current menu</h3>
+              <div id="drinkList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="salesWorkspace" class="d-none">
+        <button id="backFromSalesButton" class="btn btn-outline-secondary btn-sm mb-3">
+          ← Back to options
+        </button>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="card shadow-sm p-4">
+              <h3 class="h4 mb-3">Daily sales entry</h3>
+
+              <div id="salesMessageBox"></div>
+
+              <form id="saleForm">
+                <div class="mb-3">
+                  <label for="saleDate" class="form-label">Date</label>
+                  <input id="saleDate" type="date" class="form-control" required>
+                </div>
+
+                <div id="saleItems" class="mb-3"></div>
+
+                <button class="btn btn-dark w-100" type="submit">
+                  Save daily sales
+                </button>
+              </form>
+
+              <hr>
+
+              <h4 class="h6 mt-3">Recent sales entries</h4>
+              <div id="recentSales"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card shadow-sm p-4 h-100">
+              <h3 class="h4 mb-3">Sales Analytics</h3>
+
+              <div class="btn-group w-100 mb-3" role="group">
+                <button class="btn btn-dark analytics-range-button" data-range="3">
+                  3 months
+                </button>
+
+                <button class="btn btn-outline-dark analytics-range-button" data-range="6">
+                  6 months
+                </button>
+
+                <button class="btn btn-outline-dark analytics-range-button" data-range="12">
+                  12 months
+                </button>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-5">
+                  <input id="customStartDate" type="date" class="form-control">
+                </div>
+
+                <div class="col-5">
+                  <input id="customEndDate" type="date" class="form-control">
+                </div>
+
+                <div class="col-2">
+                  <button id="customRangeButton" type="button" class="btn btn-outline-secondary w-100">
+                    Apply
+                  </button>
+                </div>
+              </div>
+
+              <p id="analyticsInfo" class="small text-muted"></p>
+
+              <div id="analyticsChart" class="mb-4"></div>
+
+              <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Sales</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="analyticsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
