@@ -406,6 +406,7 @@ saleForm.addEventListener("submit", async (event) => {
 
   showSalesMessage("Daily sales saved successfully.", "success");
 await loadSales();
+await loadAnalytics(3);
   document.querySelectorAll(".sale-quantity").forEach((input) => {
     input.value = 0;
   });
@@ -550,7 +551,7 @@ const customRangeButton = document.getElementById("customRangeButton");
 customRangeButton.addEventListener("click", () => {
   const startDate = customStartDate.value;
   const endDate = customEndDate.value;
-o
+
   if (!startDate || !endDate) {
     analyticsInfo.textContent = "Please select both dates.";
     return;
