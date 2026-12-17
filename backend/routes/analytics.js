@@ -11,7 +11,6 @@ router.get("/", async (req, res) => {
     let firstDate;
     let lastDate;
 
-    // Kullanıcı iki tarih seçtiyse o özel aralığı kullanıyoruz
     if (startDate && endDate) {
       if (startDate > endDate) {
         return res.status(400).json({
@@ -22,7 +21,6 @@ router.get("/", async (req, res) => {
       firstDate = startDate;
       lastDate = endDate;
     } else {
-      // Ödevdeki zorunlu 3 / 6 / 12 ay seçenekleri
       if (![3, 6, 12].includes(range)) {
         return res.status(400).json({
           message: "Range must be 3, 6 or 12 months.",

@@ -100,7 +100,6 @@ loginForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  // Sayfa yenilense bile kullanıcı bilgisini burada tutuyoruz
   localStorage.setItem("brewtrackUser", JSON.stringify(data.user));
   localStorage.setItem("brewtrackToken", data.token);
 
@@ -116,7 +115,6 @@ document.getElementById("logoutButton").addEventListener("click", () => {
   loginForm.reset();
 });
 
-// Sayfa yenilenince kullanıcı daha önce giriş yaptıysa dashboard kalsın
 
 const drinkForm = document.getElementById("drinkForm");
 const drinkList = document.getElementById("drinkList");

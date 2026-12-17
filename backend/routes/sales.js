@@ -22,7 +22,6 @@ router.post("/", async (req, res) => {
       });
     }
 
-    // Aynı gün için tekrar kayıt girilirse yeni kayıt açmak yerine güncelliyoruz
     const sale = await Sale.findOneAndUpdate(
       { date },
       { date, items },

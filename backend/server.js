@@ -18,7 +18,6 @@ app.use("/api/drinks", drinkRoutes);
 app.use("/api/sales", salesRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use(express.static(path.join(__dirname, "public")));
-// Backend çalışıyor mu diye bakmak için küçük test route'u
 app.get("/api/health", (req, res) => {
   res.json({ message: "BrewTrack backend is running." });
 });

@@ -15,7 +15,6 @@ router.post("/register", async (req, res) => {
       });
     }
 
-    // Aynı e-posta ile iki kullanıcı açılmasın
     const existingUser = await User.findOne({ email });
 
     if (existingUser) {
@@ -24,7 +23,6 @@ router.post("/register", async (req, res) => {
       });
     }
 
-    // Şifreyi düz metin halinde kaydetmiyoruz
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({

@@ -19,7 +19,6 @@ const saleItemSchema = new mongoose.Schema({
 
 const saleSchema = new mongoose.Schema(
   {
-    // Tarihi YYYY-MM-DD olarak tutmak filtrelemeyi kolaylaştırıyor
     date: {
       type: String,
       required: true,
