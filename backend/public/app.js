@@ -589,7 +589,6 @@ document.getElementById("openSalesButton").addEventListener("click", showSalesWo
 document.getElementById("backFromMenuButton").addEventListener("click", showDashboardChoice);
 document.getElementById("backFromSalesButton").addEventListener("click", showDashboardChoice);
 
-// Bu kodu en alta koyuyoruz: diğer değişkenler artık hazır oluyor
 const savedUser = localStorage.getItem("brewtrackUser");
 
 if (savedUser) {
